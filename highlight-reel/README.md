@@ -123,9 +123,12 @@ tempo comes back at half or double what the song plainly is, add `--hint` with
 the right figure. The bar-line guess is only a guess on four-on-the-floor
 tracks.
 
-Without a track yet: `"beats": {"bpm": 120}` and, to watch a draft with a
-pulse, `python reel.py scratch --bpm 120 --bars 16 --out scratch.wav`. The
-scratch beat is a metronome with chords. It is not a soundtrack.
+When the song goes on later, in the app the reel is posted from: set
+`"beats": {"bpm": N}` to that song's tempo and leave `music` out. The file gets
+a silent track and the cuts will sit on the song's beat once its start is lined
+up with the first cut. With no song chosen, 120 gives an even half-second pace.
+`python reel.py scratch` makes a metronome for checking a draft's pacing only.
+Never ship it.
 
 ### 7. Write the edit list, render, check
 
@@ -167,24 +170,22 @@ JSON. Paths are relative to the edit list's folder; `src` is relative to
 {
   "media_root": "media",
   "canvas": {"w": 1080, "h": 1920, "fps": 30},
-  "look": {"contrast": 0.08, "sat": 1.08},
-  "beats": {"file": "beats.json", "start_beat": 32},
-  "music": {"file": "song.m4a", "gain_db": 0, "fade_out": 0.4},
-  "defaults": {"video": {"zoom": [1.0, 1.03]}, "photo": {"zoom": [1.0, 1.1]}},
-  "overlays": [
-    {"text": "20\n26", "mode": "window", "bg": "#F4F1EA", "beats": [0, 2],
-     "fit": 0.7, "leading": -0.2, "zoom": [7, 60]}
-  ],
+  "beats": {"bpm": 120},
   "shots": [
-    {"src": "A.MOV", "in": 0.6, "beats": 0.5},
-    {"src": "B.MOV", "in": 2.0, "beats": 0.5},
-    {"src": "C.MOV", "in": 0.4, "beats": 2.5, "note": "the title opens onto this one"},
-    {"src": "D.MOV", "in": 1.6, "beats": 1, "bump": 0.04, "flash": 0.5},
-    {"src": "E.HEIC", "beats": 1, "x": 0.4, "zoom": [1.0, 1.12]},
-    {"src": "F.MOV", "in": 3.1, "beats": 4, "freeze": true, "zoom": [1.0, 1.12], "ease": "out", "flash": 0.7}
+    {"src": "A.MOV", "in": 0.6, "beats": 1},
+    {"src": "B.MOV", "in": 2.0, "beats": 1},
+    {"src": "C.MOV", "in": 0.4, "beats": 0.5},
+    {"src": "D.MOV", "in": 1.6, "beats": 0.5},
+    {"src": "E.HEIC", "beats": 1, "x": 0.4},
+    {"src": "F.MOV", "in": 3.1, "beats": 4}
   ]
 }
 ```
+
+That is the plain form and the default: straight cuts on the beat, no text, no
+effects, a silent audio track. It looks native to the platform, and the song
+and any text go on in the app the reel is posted from. Everything in the tables
+below is optional.
 
 Top level
 
@@ -235,10 +236,10 @@ Overlays
 - Lengths in whole and half beats. One beat per shot is the working pace at
   120 bpm; a run of half-beats lifts the energy; give a hero shot two to four.
 - Short reels are watched to the end and loop. Put the best material first.
-- A `window` title for the first two beats, with three half-beat flashes behind
-  it and a longer fourth shot it can open onto, reads in under a second.
-- Keep faces out from under text. For a `window` title choose wide or
-  faceless shots for the flashes.
+- Default to plain: straight cuts, no title, no flashes or bumps, no music
+  baked in. Titles and effects are here for when they are asked for.
+- With no title, the first frame is the hook. Open on the strongest shot.
+- Keep faces out from under text.
 - Phone clips are often shot holding still for a second before anything
   happens. Start after that.
 - The render reports `WARNING` when an in-point runs past the end of a clip.
